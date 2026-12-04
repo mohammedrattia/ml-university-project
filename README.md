@@ -6,7 +6,7 @@
 - Ahmed Abdelhady Ahmed Reda Gad
 - Ahmed Mohammed Mohammed Abdo Elsharkawy
 - Eyad Alaa-Eldin Abdelfatah Ahmed
-- Malek Mohammed Mostafa Abido
+- Malek Ahmed Mohammed Mostafa Abido
 - Mohammed Ragab Saad Attia
 
 ---
