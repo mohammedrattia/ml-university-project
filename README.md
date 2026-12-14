@@ -15,15 +15,23 @@
 
 ```
 ml-university-project/
-├── notebooks/
-│   ├── part_a_numerical.ipynb    # Numerical Data Regression
-│   ├── part_b_images.ipynb       # Image Classification & Clustering
-│   └── part_c_text.ipynb         # Text Classification
-├── gui/
-│   └── app.py                    # GUI Application (placeholder)
+├── datasets/
+│   ├── flowers/                      # Flower images organized by class (daisy, dandelion, rose, sunflower, tulip)
+│   ├── IMDB Dataset.csv              # IMDB 50K movie reviews dataset
+│   └── StudentPerformanceFactors.csv # Student performance numerical/categorical dataset
 ├── models/
-│   └── .gitkeep                  # Trained models saved here
-├── requirements.txt              # Python dependencies
+│   ├── part_a_model.pkl              # Trained Part A regression model
+│   ├── part_a_prep_pipe.pkl          # Fitted Part A preprocessing pipeline
+│   ├── part_b_model.pkl              # Trained Part B flower classifier
+│   ├── part_b_prep_pipe.pkl          # Fitted Part B image preprocessing & feature pipeline
+│   ├── part_c_model.pkl              # Trained Part C sentiment classifier
+│   └── part_c_prep_pipe.pkl          # Fitted Part C text preprocessing & vectorization pipeline
+├── notebooks/
+│   ├── part_a_numerical.ipynb        # Numerical Data Regression
+│   ├── part_b_images.ipynb           # Image Classification & Clustering
+│   └── part_c_text.ipynb             # Text Classification
+├── app.py                            # Streamlit GUI application
+├── requirements.txt                  # Python dependencies
 ├── .gitignore
 └── README.md
 ```
@@ -78,28 +86,33 @@ ml-university-project/
 cd notebooks
 jupyter notebook part_a_numerical.ipynb
 ```
-Run all cells sequentially. The final cell exports the fitted preprocessing pipeline and best model to `../models/`.
+Run all cells sequentially. Reads `../datasets/StudentPerformanceFactors.csv`, trains Linear Regression, KNN Regressor, Ensemble Voting Regressor, and a NumPy Normal Equation implementation from scratch, and exports `part_a_prep_pipe.pkl` and `part_a_model.pkl` to `../models/`.
 
 ### Part B — Image Classification & Clustering
 ```bash
 cd notebooks
 jupyter notebook part_b_images.ipynb
 ```
-Run all cells sequentially. The final cell exports the image preprocessing config, feature extractor, and best classifier to `../models/`.
+Run all cells sequentially. Reads `../datasets/flowers`, extracts 3D HSV histogram, HOG, and LBP features, trains Logistic Regression, KNN, K-Means clustering, and an Ensemble Voting Classifier, and exports `part_b_prep_pipe.pkl` and `part_b_model.pkl` to `../models/`.
 
 ### Part C — Text Classification
 ```bash
 cd notebooks
 jupyter notebook part_c_text.ipynb
 ```
-Run all cells sequentially. The final cell exports the fitted vectorizer and best classifier to `../models/`.
+Run all cells sequentially. Reads `../datasets/IMDB Dataset.csv`, performs text cleaning and BoW / TF-IDF vectorization, trains Logistic Regression and Linear SVM, and exports `part_c_prep_pipe.pkl` and `part_c_model.pkl` to `../models/`.
 
 ---
 
 ## How to Launch the GUI
 
-After completing all three notebooks and saving model artifacts to `models/`, launch the GUI (Streamlit):
+With the trained artifacts saved in `models/`, launch the Streamlit app from the repository root:
 
 ```bash
-python gui/app.py
+streamlit run app.py
 ```
+
+The app provides three tabs:
+- **Part A: Student Performance** — Enter 19 student and background attributes to predict the exam score.
+- **Part B: Flower Classification** — Upload a flower image (`.jpg`, `.jpeg`, or `.png`) to classify its species.
+- **Part C: IMDB Sentiment** — Enter or paste a movie review to classify its sentiment as positive or negative.
